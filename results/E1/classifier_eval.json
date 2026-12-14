@@ -1,0 +1,21 @@
+{
+  "per_class": {
+    "Class_0": {
+      "auroc": 1.0,
+      "ece_raw": 0.313,
+      "ece_calibrated": 0.0439,
+      "temperature": 0.1
+    },
+    "Class_1": {
+      "auroc": 1.0,
+      "ece_raw": 0.3157,
+      "ece_calibrated": 0.0474,
+      "temperature": 0.1
+    }
+  },
+  "macro": {
+    "macro_auroc": 1.0,
+    "macro_ece_raw": 0.3143,
+    "macro_ece_calibrated": 0.0457
+  }
+}

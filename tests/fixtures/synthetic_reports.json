@@ -1,0 +1,242 @@
+[
+  {
+    "study_id": "syn_001",
+    "case_id": "R1_lungs_clear_plus_ptx",
+    "report": "The lungs are clear. Right-sided pneumothorax is noted. No acute cardiopulmonary process.",
+    "reference": "Right-sided pneumothorax without focal consolidation.",
+    "indication": "Chest pain, evaluate for pneumothorax.",
+    "chexpert_labels": {"Pneumothorax": 1.0, "Consolidation": 0.0, "Pleural Effusion": 0.0}
+  },
+  {
+    "study_id": "syn_002",
+    "case_id": "R2_bilateral_vs_no_effusion",
+    "report": "Bilateral pleural effusions are present. No pleural effusion or consolidation is seen.",
+    "reference": "Small bilateral pleural effusions.",
+    "indication": "Shortness of breath.",
+    "chexpert_labels": {"Pleural Effusion": 1.0, "Consolidation": 0.0}
+  },
+  {
+    "study_id": "syn_003",
+    "case_id": "R3_right_effusion_left_clear",
+    "report": "Right pleural effusion. Left pleural space is clear.",
+    "reference": "Right pleural effusion. Left pleural space is clear.",
+    "indication": "Followup right effusion.",
+    "chexpert_labels": {"Pleural Effusion": 1.0}
+  },
+  {
+    "study_id": "syn_004",
+    "case_id": "R4_cardiomegaly_in_pleura",
+    "report": "Cardiomegaly is present in the pleural space. The mediastinum is stable.",
+    "reference": "Cardiomegaly is noted.",
+    "indication": "Pre-op evaluation.",
+    "chexpert_labels": {"Cardiomegaly": 1.0}
+  },
+  {
+    "study_id": "syn_005",
+    "case_id": "R5_ett_in_stomach",
+    "report": "An endotracheal tube is noted with its tip in the stomach. Pulmonary vasculature is normal.",
+    "reference": "Endotracheal tube extends into the esophagus / stomach.",
+    "indication": "Check tube position.",
+    "chexpert_labels": {"Support Devices": 1.0}
+  },
+  {
+    "study_id": "syn_006",
+    "case_id": "R6_no_ptx_vs_left_apical_ptx",
+    "report": "No pneumothorax. Small left apical pneumothorax.",
+    "reference": "Small left apical pneumothorax.",
+    "indication": "Post biopsy.",
+    "chexpert_labels": {"Pneumothorax": 1.0}
+  },
+  {
+    "study_id": "syn_007",
+    "case_id": "R7_child_negation_does_not_negate_parent",
+    "report": "Possible left lower lobe opacity. No focal consolidation.",
+    "reference": "Left lower lobe opacity, possible atelectasis.",
+    "indication": "Cough and fever.",
+    "chexpert_labels": {"Lung Opacity": 1.0, "Consolidation": 0.0}
+  },
+  {
+    "study_id": "syn_008",
+    "case_id": "R8_parent_negation_negates_child",
+    "report": "No lung opacity. Right lower lobe consolidation.",
+    "reference": "Right lower lobe consolidation.",
+    "indication": "Pneumonia followup.",
+    "chexpert_labels": {"Consolidation": 1.0, "Lung Opacity": 1.0}
+  },
+  {
+    "study_id": "syn_009",
+    "case_id": "R9_heart_normal_vs_cardiomegaly",
+    "report": "The heart size is normal. Mild cardiomegaly.",
+    "reference": "Mild cardiomegaly.",
+    "indication": "Hypertension followup.",
+    "chexpert_labels": {"Cardiomegaly": 1.0}
+  },
+  {
+    "study_id": "syn_010",
+    "case_id": "R10_empty",
+    "report": "",
+    "reference": "Normal chest radiograph.",
+    "indication": "Routine screening.",
+    "chexpert_labels": {}
+  },
+  {
+    "study_id": "syn_011",
+    "case_id": "R11_left_vs_right_same_concept",
+    "report": "Left pleural effusion. No right pleural effusion.",
+    "reference": "Left pleural effusion.",
+    "indication": "Left chest pain.",
+    "chexpert_labels": {"Pleural Effusion": 1.0}
+  },
+  {
+    "study_id": "syn_012",
+    "case_id": "R12_bilateral_vs_no_left",
+    "report": "Bilateral pleural effusions. No left pleural effusion.",
+    "reference": "Right pleural effusion.",
+    "indication": "Dyspnea.",
+    "chexpert_labels": {"Pleural Effusion": 1.0}
+  },
+  {
+    "study_id": "syn_013",
+    "case_id": "D1_resolve_by_lower_agreement",
+    "report": "No pneumothorax. Small left apical pneumothorax.",
+    "reference": "No pneumothorax.",
+    "indication": "Check line placement.",
+    "chexpert_labels": {"Pneumothorax": 0.0}
+  },
+  {
+    "study_id": "syn_014",
+    "case_id": "D2_tie_flags_both",
+    "report": "Bilateral pleural effusions are present. No pleural effusion is seen.",
+    "reference": "Equivocal pleural effusion.",
+    "indication": "CHF exacerbation.",
+    "chexpert_labels": {"Pleural Effusion": null}
+  },
+  {
+    "study_id": "syn_015",
+    "case_id": "D3_noncritical_replace",
+    "report": "Mild cardiomegaly. The mediastinum is unremarkable.",
+    "reference": "The heart size is normal.",
+    "indication": "Pre-op.",
+    "chexpert_labels": {"Cardiomegaly": 0.0}
+  },
+  {
+    "study_id": "syn_016",
+    "case_id": "D4_no_unverifiable_insertion",
+    "report": "An endotracheal tube is present.",
+    "reference": "Endotracheal tube terminates in mid trachea.",
+    "indication": "Intubated patient.",
+    "chexpert_labels": {"Support Devices": 1.0}
+  },
+  {
+    "study_id": "syn_017",
+    "case_id": "D5_order_preserved",
+    "report": "Lungs are clear. Mild cardiomegaly. No pneumothorax.",
+    "reference": "Normal heart size. Lungs clear.",
+    "indication": "Chest tightness.",
+    "chexpert_labels": {"Cardiomegaly": 0.0, "Pneumothorax": 0.0}
+  },
+  {
+    "study_id": "syn_018",
+    "case_id": "extra_normal_study",
+    "report": "The lungs are clear without focal consolidation. Heart and mediastinal contours are within normal limits. No pleural effusion or pneumothorax.",
+    "reference": "No acute cardiopulmonary process.",
+    "indication": "Cough.",
+    "chexpert_labels": {"Cardiomegaly": 0.0, "Consolidation": 0.0, "Pleural Effusion": 0.0, "Pneumothorax": 0.0}
+  },
+  {
+    "study_id": "syn_019",
+    "case_id": "extra_pulmonary_edema",
+    "report": "Diffuse bilateral perihilar opacities consistent with pulmonary edema. Mild cardiomegaly.",
+    "reference": "Moderate pulmonary edema with cardiomegaly.",
+    "indication": "Congestive heart failure.",
+    "chexpert_labels": {"Edema": 1.0, "Cardiomegaly": 1.0, "Lung Opacity": 1.0}
+  },
+  {
+    "study_id": "syn_020",
+    "case_id": "extra_bibasilar_atelectasis",
+    "report": "Bibasilar atelectasis is noted, right greater than left. No focal consolidation.",
+    "reference": "Bibasilar atelectasis.",
+    "indication": "Postoperative day 1.",
+    "chexpert_labels": {"Atelectasis": 1.0, "Consolidation": 0.0}
+  },
+  {
+    "study_id": "syn_021",
+    "case_id": "extra_rib_fracture",
+    "report": "Healing fracture of the right lateral 6th rib. No pneumothorax is identified.",
+    "reference": "Right 6th rib fracture.",
+    "indication": "Trauma, fall.",
+    "chexpert_labels": {"Fracture": 1.0, "Pneumothorax": 0.0}
+  },
+  {
+    "study_id": "syn_022",
+    "case_id": "extra_widened_mediastinum",
+    "report": "Widened mediastinum is noted. The lungs are clear.",
+    "reference": "Enlarged cardiomediastinum. Recommend CT.",
+    "indication": "Chest pain radiating to back.",
+    "chexpert_labels": {"Enlarged Cardiomediastinum": 1.0}
+  },
+  {
+    "study_id": "syn_023",
+    "case_id": "extra_pneumonia_right_middle_lobe",
+    "report": "Right middle lobe consolidation concerning for pneumonia. No pleural effusion.",
+    "reference": "Right middle lobe pneumonia.",
+    "indication": "Fever, leukocytosis.",
+    "chexpert_labels": {"Pneumonia": 1.0, "Consolidation": 1.0, "Pleural Effusion": 0.0}
+  },
+  {
+    "study_id": "syn_024",
+    "case_id": "extra_central_line",
+    "report": "Right internal jugular central venous catheter terminates at the cavoatrial junction. No pneumothorax.",
+    "reference": "Right IJ line in satisfactory position.",
+    "indication": "Post line placement.",
+    "chexpert_labels": {"Support Devices": 1.0, "Pneumothorax": 0.0}
+  },
+  {
+    "study_id": "syn_025",
+    "case_id": "extra_lung_nodule",
+    "report": "There is a 1.2 cm nodule in the left upper lobe. Otherwise lungs are clear.",
+    "reference": "Solitary pulmonary nodule left upper lobe.",
+    "indication": "Smoker screening.",
+    "chexpert_labels": {"Lung Lesion": 1.0}
+  },
+  {
+    "study_id": "syn_026",
+    "case_id": "extra_pleural_thickening",
+    "report": "Bilateral apical pleural thickening is noted. No acute lung abnormality.",
+    "reference": "Chronic apical pleural scarring.",
+    "indication": "Annual physical.",
+    "chexpert_labels": {"Pleural Other": 1.0}
+  },
+  {
+    "study_id": "syn_027",
+    "case_id": "extra_pacemaker",
+    "report": "Dual chamber transvenous pacemaker with leads in right atrium and ventricle. No complication.",
+    "reference": "Dual chamber pacemaker.",
+    "indication": "Routine pacemaker check.",
+    "chexpert_labels": {"Support Devices": 1.0}
+  },
+  {
+    "study_id": "syn_028",
+    "case_id": "extra_tension_pneumothorax",
+    "report": "Large right pneumothorax with mediastinal shift to the left, concerning for tension.",
+    "reference": "Tension pneumothorax right lung.",
+    "indication": "Acute severe shortness of breath.",
+    "chexpert_labels": {"Pneumothorax": 1.0}
+  },
+  {
+    "study_id": "syn_029",
+    "case_id": "extra_free_air",
+    "report": "Free air is visualized beneath the right hemidiaphragm. The lungs are clear.",
+    "reference": "Pneumoperitoneum.",
+    "indication": "Acute abdominal pain.",
+    "chexpert_labels": {}
+  },
+  {
+    "study_id": "syn_030",
+    "case_id": "extra_resolved_effusion",
+    "report": "Previously seen left pleural effusion has resolved. The lungs are now clear.",
+    "reference": "Resolution of left pleural effusion.",
+    "indication": "Followup after thoracentesis.",
+    "chexpert_labels": {"Pleural Effusion": 0.0}
+  }
+]

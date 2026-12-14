@@ -1,0 +1,12 @@
+# Each generator runs in its own env (envs/gen_<id>.yml) and writes preds/<id>/<dataset>/<split>.jsonl
+G0: {name: VisionT5, source: retrain, seeds: [0,1,2],
+     variants: {frozen: {freeze_encoder: true}, unfrozen: {freeze_encoder: false, trainable_blocks: [denseblock4]}},
+     lambda_cls: [0.0, 0.5], indication: [true, false],
+     train: {epochs: 10, batch_size: 16, lr: 1.0e-4, optimizer: adamw, label_smoothing: 0.1},
+     decode: {beam: 4, length_penalty: 1.0, repetition_penalty: 1.2, max_new_tokens: 150}}
+G1: {name: CvT2DistilGPT2, repo: https://github.com/aehrc/cvt2distilgpt2, source: checkpoint}
+G2: {name: PromptMRG, repo: https://github.com/jhb86253817/PromptMRG, source: checkpoint, iu_role: external}
+G3: {name: MLRG, repo: https://github.com/mk-runner/MLRG, source: released_outputs_or_checkpoint, alt: PriorRG}
+G4: {name: LLaVA-Rad, repo: https://github.com/microsoft/LLaVA-Rad, source: hf_weights,
+     sampling: {n_samples: 5, temperature: 0.7, studies: {test: 1000, val_cal: 500}}}
+G5: {name: MAIRA-2, status: dropped_for_compute}

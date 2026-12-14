@@ -1,0 +1,56 @@
+# Compute profile. Primary machine: Apple Silicon M5 Pro, 48 GB unified memory (PyTorch MPS).
+# "cool" = laptop-friendly: small batches + duty cycling + automatic pause on macOS thermal pressure.
+# Small batches NEVER change the science: training keeps the SAME effective batch via gradient accumulation;
+# inference results do not depend on batch size (except negligible fp16 numerics).
+active_profile: mac_cool
+
+profiles:
+  mac_cool:
+    device: mps                      # code must be device-agnostic: cuda -> mps -> cpu
+    dtype: float16                   # no bfloat16 on MPS; fp32 for training steps that are unstable in fp16
+    env:
+      PYTORCH_ENABLE_MPS_FALLBACK: "1"
+      OMP_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    torch_threads: 4
+    dataloader_workers: 4            # of the M5 Pro cores; leaves headroom (less heat, laptop stays usable)
+    duty_cycle: {enabled: true, work_minutes: 40, rest_minutes: 8}
+    thermal_guard: {enabled: true, check_every_s: 60, pause_minutes: 10}
+    batch_size:                      # per-step batch (small = lower peak power)
+      llava_rad_generate: 2
+      llava_rad_sample: 1            # num_return_sequences handled sequentially
+      green_7b: 2
+      small_generators_infer: 8      # PromptMRG, CvT2DistilGPT2, G0
+      radgraph: 8
+      chexbert: 16
+      biovil_t: 8
+      classifier_infer: 16
+      densenet_train: {per_step: 16, grad_accum: 4}     # effective 64 (= plan)
+      g0_train: {per_step: 8, grad_accum: 2}            # effective 16 (= plan)
+      ltn_train: {per_step: 16, grad_accum: 4}          # Phase B
+    image_features_cache: true       # compute frozen DenseNet/BioViL-T features ONCE, reuse for all runs
+    max_continuous_hours: null       # optional hard stop per run; jobs are resumable anyway
+
+  mac_extra_cool:                    # same as mac_cool plus macOS Low Power Mode (set manually in System Settings)
+    inherits: mac_cool
+    duty_cycle: {enabled: true, work_minutes: 30, rest_minutes: 10}
+    torch_threads: 3
+    dataloader_workers: 3
+
+  kaggle_open_data:                  # ONLY open/non-PhysioNet data: IU-Xray, (ReXGradient if its licence allows), code checks
+    device: cuda
+    dtype: float16
+    batch_size: {llava_rad_generate: 8, green_7b: 8, small_generators_infer: 32}
+    session_hours_max: 11.5          # checkpoint/shard before the 12 h limit
+    weekly_gpu_hours: 30
+
+# Heavy-metric policy (applies to every profile)
+green:
+  model: StanfordAIMI/GREEN-radllama2-7b
+  cache_by_text_hash: true           # unchanged reports reuse the raw report's score
+  primary_tables: {mimic_test: full, iu_test: full, rexgradient_test: {subsample: 2000, seed: 0}}
+  ablations_and_baselines: {subsample: 1000, seed: 0}   # fixed, identical subsample for all systems
+  mlx_backend: {allowed: false, requires_parity_check: {n: 200, min_pearson: 0.99}}   # enable only after parity check passes
+  quantized: forbidden
+dropped_for_compute: [RadFact, MAIRA-2, CheXagent, anatomy_detector_for_MIMIC]  # MIMIC uses Chest ImaGenome boxes directly
+llava_rad_sampling: {n_samples: 5, studies: {test: 1000, val_cal: 500}, temperature: 0.7}

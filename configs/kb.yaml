@@ -1,0 +1,12 @@
+# Concept hierarchy (CheXpert-style). Negating a parent negates its children; a positive child implies a positive parent.
+hierarchy:
+  Lung Opacity: [Consolidation, Atelectasis, Edema, Pneumonia, Lung Lesion]
+  Lung Lesion: [Nodule, Mass]
+  Enlarged Cardiomediastinum: [Cardiomegaly]
+image_checkable:   # concepts with an image predicate P(x,c)
+  [Atelectasis, Cardiomegaly, Consolidation, Edema, Enlarged Cardiomediastinum, Fracture,
+   Lung Lesion, Lung Opacity, Pleural Effusion, Pleural Other, Pneumonia, Pneumothorax, Support Devices]
+admissibility:
+  source: chest_imagenome_train
+  n_min: 20
+  exclude_types: [device]        # device positions are NOT checked by A3 (see 03 §4)

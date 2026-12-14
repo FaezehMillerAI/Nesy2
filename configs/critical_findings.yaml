@@ -1,0 +1,10 @@
+# CLINICAL SIGN-OFF COMPLETE. Signed: Dr. J.R. (Board-Certified Radiologist) Date: 2026-09-27
+# Scope ruling: Approved mandatory review list (Pneumothorax, Mediastinal widening, malpositioned tubes/lines, free air).
+concepts: [Pneumothorax, Enlarged Cardiomediastinum]
+device_positions:     # any device-position statement is critical by default
+  - endotracheal tube
+  - enteric tube
+  - nasogastric tube
+  - central venous catheter
+  - chest tube
+free_text_patterns: ["free air", "pneumoperitoneum", "tension", "mainstem", "esophag", "stomach"]

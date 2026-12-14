@@ -1,0 +1,22 @@
+# V8 NeSy-Verify defaults + val_tune search grid (objective: min FCR s.t. CheXbert-14 micro-recall drop <= 1.0; tiebreak GREEN)
+parser: radgraph_xl
+kb: imagenome
+kb_n_min: 20
+axioms: [A1, A2, A3, A4]
+fuzzy: {and: product, implies: reichenbach, forall: pmean_error, forall_p: 2, exists: pmean, exists_p: 2}
+predicates: {global: classifier_chex_ft, laterality: biovil_t, region: null}   # region: region_head (A+)
+candidates: {negflip: true, retrieval: image_knn, k: 10, delete: true}
+filters: {unverifiable_attrs: true, critical_guard: true}
+fast_accept: {enabled: false, theta: 0.75}
+omission_recovery: {enabled: false, ppv_target: 0.80, side_conf: 0.7}
+conformal: {enabled: false, method: crc, eps: [0.05, 0.10, 0.15, 0.20], delta: 0.1}
+defaults: {tau_logic: 0.5, tau_keep: 0.3, tau_low: 0.15, tau_abstain: 0.2, delta_tie: 0.1,
+           lambda_del: 1.0, gamma: 0.2, kappa: 1.0}
+grid:
+  tau_keep: [0.1, 0.2, 0.3, 0.4, 0.5]
+  tau_abstain: [0.1, 0.2, 0.3]
+  delta_tie: [0.05, 0.1, 0.2]
+  lambda_del: [0.5, 1.0, 2.0]
+  gamma: [0.0, 0.2, 0.5]
+  kappa: [0.0, 0.5, 1.0, 2.0]
+  k: [5, 10, 20]

@@ -1,0 +1,21 @@
+# Starter synonym table -> canonical concept. The agent extends it from the RadGraph vocabulary on TRAIN reports only;
+# the radiologist reviews the final version.
+Pleural Effusion: [pleural effusion, effusion, effusions, pleural fluid, blunting of the costophrenic angle]
+Pneumothorax: [pneumothorax, pneumothoraces, ptx]
+Cardiomegaly: [cardiomegaly, enlarged heart, heart is enlarged, heart size is enlarged, cardiac enlargement,
+               cardiac silhouette is enlarged, cardiac silhouette is mildly enlarged, enlarged cardiac silhouette]
+Edema: [edema, pulmonary edema, vascular congestion, interstitial edema]
+Consolidation: [consolidation, consolidations, airspace consolidation]
+Atelectasis: [atelectasis, atelectatic, volume loss, collapse]
+Pneumonia: [pneumonia, infection]
+Lung Opacity: [opacity, opacities, opacification, airspace disease, infiltrate]
+Lung Lesion: [lesion, nodule, mass]
+Fracture: [fracture, fractures]
+Enlarged Cardiomediastinum: [widened mediastinum, mediastinal widening, enlarged cardiomediastinal silhouette]
+Pleural Other: [pleural thickening, pleural plaque]
+Support Devices: [endotracheal tube, ett, et tube, nasogastric tube, ng tube, enteric tube, central venous catheter,
+                  picc, pacemaker, chest tube, sternotomy wires, tracheostomy]
+sides:
+  L: [left, left-sided, l]
+  R: [right, right-sided, r]
+  B: [bilateral, bibasilar, both, bilaterally]

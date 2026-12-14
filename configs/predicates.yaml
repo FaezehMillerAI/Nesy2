@@ -1,0 +1,13 @@
+classifier:
+  init: torchxrayvision/densenet121-res224-chex     # NEVER -all / -mimic_ch / -mimic_nb (test overlap)
+  labels: chexpert14
+  uncertain_policy: {Atelectasis: ones, Edema: ones, default: zeros}
+  train: {epochs: 5, batch_size: 64, lr: 1.0e-4, optimizer: adamw, img_size: 224, seeds: [0,1,2]}
+  calibration: temperature_per_class       # fitted on val_tune
+laterality:
+  model: microsoft/BiomedVLP-BioViL-T
+  orientation_check: {n_images: 20, source: imagenome_left_lung_boxes}
+region_head:                                 # Phase A+
+  anatomies: imagenome_29
+  detector: fasterrcnn_resnet50_fpn
+  train_split: official_train

@@ -1,0 +1,17 @@
+# Default configuration entrypoint for NeSy-Verify
+project_name: nesy-verify
+version: 0.1.0
+seed: 0
+
+# Sub-configurations are loaded from their respective YAML files
+compute: configs/compute.yaml
+data: configs/data.yaml
+generators: configs/generators.yaml
+verifier: configs/verifier.yaml
+kb: configs/kb.yaml
+concepts: configs/concepts.yaml
+normal_scope: configs/normal_scope.yaml
+critical_findings: configs/critical_findings.yaml
+predicates: configs/predicates.yaml
+templates: configs/templates.yaml
+ablations: configs/ablations.yaml

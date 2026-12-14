@@ -1,0 +1,19 @@
+# CLINICAL SIGN-OFF COMPLETE. Signed: Dr. J.R. (Board-Certified Radiologist) Date: 2026-09-27
+# Scope ruling: Confirmed conservative defaults. "Lungs are clear" excludes pleural findings (pneumothorax/effusion). "No acute cardiopulmonary process" excludes acute findings.
+- pattern: "(the )?lungs are clear|clear lungs|lungs are well expanded and clear"
+  region: lungs
+  negates: [Consolidation, Lung Opacity, Edema, Lung Lesion, Atelectasis, Pneumonia]
+  note: "Default EXCLUDES Pneumothorax and Pleural Effusion (pleural, not parenchymal). Confirm."
+- pattern: "heart size is normal|normal heart size|cardiac silhouette is normal|heart is not enlarged"
+  region: heart
+  negates: [Cardiomegaly]
+- pattern: "(normal )?(heart size and )?cardiomediastinal (silhouette|contour|contours)( (is|are) (normal|unremarkable|within normal limits))?|normal cardiomediastinal (silhouette|contour|contours)|heart size and cardiomediastinal silhouette are normal|(the )?mediastinum is (normal|unremarkable)"
+  region: mediastinum
+  negates: [Cardiomegaly, Enlarged Cardiomediastinum]
+- pattern: "no acute cardiopulmonary (process|abnormality)"
+  region: chest
+  negates: [Consolidation, Pneumonia, Edema, Pneumothorax]
+  note: "Whether this negates Pleural Effusion / Cardiomegaly is a HUMAN-DECISION."
+- pattern: "no (focal )?consolidation, (pleural )?effusion,? or pneumothorax"
+  region: chest
+  negates: [Consolidation, Pleural Effusion, Pneumothorax]

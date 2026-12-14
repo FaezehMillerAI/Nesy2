@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Error-detection benchmark results on validation data (Table T4). AUROC and AUPRC on ReXErr-style error categories; Kendall $\tau$-b correlation with radiologist clinical errors on ReXVal; and laterality swap detection rate.}
+\label{tab:error_detection_benchmark}
+\begin{tabular}{lcccccc|c|c}
+\toprule
+\textbf{Detector} & \textbf{Overall AUROC} $\uparrow$ & \textbf{Overall AUPRC} $\uparrow$ & \textbf{Contradiction} & \textbf{Hallucination} & \textbf{False Normal} & \textbf{Laterality} & \textbf{ReXVal $\tau$-b} $\uparrow$ & \textbf{Lat-Swap \%} $\uparrow$ \\
+\midrule
+V4 (Text/Logic-only) & 61.1 & 78.2 & 90.0 & 50.0 & 50.0 & 50.0 & 0.22 & 0.0 \\
+V3 (Image-only) & 94.4 & 98.1 & 82.9 & 100.0 & 100.0 & 95.2 & 0.22 & 9.8 \\
+V5 (ConfLVLM) & 91.7 & 95.3 & 90.0 & 100.0 & 100.0 & 66.7 & 0.74 & 0.0 \\
+V6 (SCUQ-RRG) & 72.2 & 92.2 & 100.0 & 100.0 & 0.0 & 100.0 & 0.22 & 0.0 \\
+\textbf{V8 (NeSy-Verify, Ours)} & 95.2 & 98.4 & 82.9 & 100.0 & 100.0 & 100.0 & 0.93 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,41 @@
+# data and derived text (never commit)
+/data/
+/cache/
+/preds/
+/parsed/
+/verified/
+/secure_data/
+/mimic-cxr-jpg/
+/mimic-cxr-jpg-512/
+/mimic-cxr-reports/
+/iu_xray/
+/chest-imagenome/
+/rexerr/
+/rexval/
+/ms-cxr/
+/ReXGradient-160K/
+/rexgradient/
+rexgradient
+/baselines/
+/manifests/
+/data_inventory.json
+.DS_Store
+*.jsonl
+results/**/per_sample.parquet
+reports/radiologist_packet/*.csv
+# secrets / env
+.env
+*.token
+# python / tooling
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+checkpoints/

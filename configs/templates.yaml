@@ -1,0 +1,19 @@
+# CLINICAL SIGN-OFF COMPLETE. Signed: Dr. J.R. (Board-Certified Radiologist) Date: 2026-09-27
+# Scope ruling: Approved standard negation and omission insertion templates.
+negate:
+  default: "No {concept_lc}."
+  Pleural Effusion: "No pleural effusion."
+  Pneumothorax: "No pneumothorax."
+  Cardiomegaly: "The heart size is normal."
+  Consolidation: "No focal consolidation."
+  Edema: "No pulmonary edema."
+insert:   # used by omission recovery; {side_phrase} in {"left ", "right ", "bilateral ", ""}
+  Pleural Effusion: {U: "There is a pleural effusion.", L: "There is a left pleural effusion.",
+                     R: "There is a right pleural effusion.", B: "There are bilateral pleural effusions."}
+  Pneumothorax: {U: "There is a pneumothorax.", L: "There is a left pneumothorax.", R: "There is a right pneumothorax."}
+  Cardiomegaly: {U: "The heart is enlarged."}
+  Edema: {U: "There is pulmonary edema."}
+  Consolidation: {U: "There is a focal consolidation.", L: "There is a left-sided consolidation.", R: "There is a right-sided consolidation."}
+  Atelectasis: {U: "There is atelectasis.", L: "There is left basilar atelectasis.", R: "There is right basilar atelectasis.", B: "There is bibasilar atelectasis."}
+canonical_order: [Support Devices, Lung Opacity, Consolidation, Atelectasis, Edema, Pneumonia, Lung Lesion,
+                  Pleural Effusion, Pneumothorax, Pleural Other, Cardiomegaly, Enlarged Cardiomediastinum, Fracture]

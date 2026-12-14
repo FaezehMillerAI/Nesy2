@@ -1,0 +1,87 @@
+# Unit tests derived from the AAAI reviewers' examples. All must pass before E7.
+# "violations": expected violated axioms with sentence indices (logic only, A1–A3).
+# "decision" cases inject mock image agreements (agree[sent_idx]) and check Algorithm 1's action.
+# Cases marked radiologist_confirm depend on configs/normal_scope.yaml defaults.
+
+logic_cases:
+  - id: R1_lungs_clear_plus_ptx          # AAAI Table 3 case 1 (reviewer M1)
+    report: "The lungs are clear. Right-sided pneumothorax is noted. No acute cardiopulmonary process."
+    expected_violations: [{axiom: A2, sents: [2, 1]}]   # "no acute cardiopulmonary process" negates Pneumothorax
+    must_not_violate: [{axiom: A2, sents: [0, 1]}]      # "lungs are clear" does NOT cover pneumothorax (default scope)
+    radiologist_confirm: true
+
+  - id: R2_bilateral_vs_no_effusion      # AAAI Table 3 case 4
+    report: "Bilateral pleural effusions are present. No pleural effusion or consolidation is seen."
+    expected_violations: [{axiom: A1, sents: [0, 1]}]    # side B vs U overlap
+
+  - id: R3_right_effusion_left_clear     # AAAI Table 4 last row (reviewer M2): NOT a contradiction
+    report: "Right pleural effusion. Left pleural space is clear."
+    expected_violations: []
+
+  - id: R4_cardiomegaly_in_pleura        # AAAI Table 3 case 2
+    report: "Cardiomegaly is present in the pleural space. The mediastinum is stable."
+    expected_violations: [{axiom: A3, sents: [0]}]
+
+  - id: R5_ett_in_stomach                # AAAI Table 3 case 3: device position is NOT an A3 violation
+    report: "An endotracheal tube is noted with its tip in the stomach. Pulmonary vasculature is normal."
+    expected_violations: []
+    expected_flags: [{type: critical_device_position, sents: [0]}]
+
+  - id: R6_no_ptx_vs_left_apical_ptx
+    report: "No pneumothorax. Small left apical pneumothorax."
+    expected_violations: [{axiom: A1, sents: [0, 1]}]    # U overlaps L
+
+  - id: R7_child_negation_does_not_negate_parent
+    report: "Possible left lower lobe opacity. No focal consolidation."
+    expected_violations: []                              # unc opacity; negated child != negated parent
+
+  - id: R8_parent_negation_negates_child
+    report: "No lung opacity. Right lower lobe consolidation."
+    expected_violations: [{axiom: A1, sents: [0, 1]}]
+
+  - id: R9_heart_normal_vs_cardiomegaly
+    report: "The heart size is normal. Mild cardiomegaly."
+    expected_violations: [{axiom: A2, sents: [0, 1]}]
+
+  - id: R10_empty
+    report: ""
+    expected_violations: []
+    expected_sat: 1.0
+    expected_no_evidence: true
+
+  - id: R11_left_vs_right_same_concept
+    report: "Left pleural effusion. No right pleural effusion."
+    expected_violations: []
+
+  - id: R12_bilateral_vs_no_left
+    report: "Bilateral pleural effusions. No left pleural effusion."
+    expected_violations: [{axiom: A1, sents: [0, 1]}]
+
+decision_cases:
+  - id: D1_resolve_by_lower_agreement
+    report: "No pneumothorax. Small left apical pneumothorax."
+    agree: {0: 0.9, 1: 0.1}               # image says no pneumothorax; 0.1 < tau_low (0.15)
+    expected_action_in: {1: [replace, abstain]}   # critical concept: 'delete' candidate disabled
+    expected_flagged: [1]                 # any edit to a critical sentence carries a visible flag
+  - id: D2_tie_flags_both
+    report: "Bilateral pleural effusions are present. No pleural effusion is seen."
+    agree: {0: 0.52, 1: 0.48}             # |diff| < delta_tie
+    expected_action: {0: flag, 1: flag}
+  - id: D3_noncritical_replace
+    report: "Mild cardiomegaly. The mediastinum is unremarkable."
+    agree: {0: 0.05, 1: 0.9}
+    expected_action: {0: replace}
+    expected_text_contains: {0: "heart size is normal"}
+  - id: D4_no_unverifiable_insertion
+    report: "An endotracheal tube is present."
+    candidates_offered: ["An endotracheal tube is positioned 5 cm above the carina.", "An endotracheal tube is present."]
+    expected_filtered_out: ["An endotracheal tube is positioned 5 cm above the carina."]
+  - id: D5_order_preserved
+    report: "Lungs are clear. Mild cardiomegaly. No pneumothorax."
+    agree: {0: 0.9, 1: 0.05, 2: 0.9}
+    expected_sentence_order: [0, 1, 2]
+
+invariants:
+  - id: I1_no_revision_equals_raw
+  - id: I2_keep_all_equals_raw
+  - id: I3_headers_stripped_both_sides

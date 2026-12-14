@@ -1,0 +1,47 @@
+# E11. Run on G2 and G4. Each entry overrides verifier.yaml. Sanity rows are ASSERTED equal to raw.
+sanity:
+  no_revision: {actions: [keep, flag]}          # audit only -> text must equal raw
+  keep_all: {tau_keep: 0.0, tau_logic: 0.0}     # must equal raw
+axioms:
+  A1_only: {axioms: [A1]}
+  A2_only: {axioms: [A2]}
+  A3_only: {axioms: [A3]}
+  A4_only: {axioms: [A4]}
+  logic_only: {axioms: [A1, A2, A3]}
+  full: {axioms: [A1, A2, A3, A4]}
+fuzzy:
+  aaai_product: {fuzzy: {forall: product}}
+  godel: {fuzzy: {and: min, forall: min}}
+  lukasiewicz: {fuzzy: {and: lukasiewicz, implies: lukasiewicz}}
+  pme_p1: {fuzzy: {forall_p: 1}}
+  pme_p4: {fuzzy: {forall_p: 4}}
+kb:
+  none: {kb: null, axioms: [A1, A2, A4]}
+  primekg_aaai: {kb: primekg}
+  n_min_5: {kb_n_min: 5}
+  n_min_100: {kb_n_min: 100}
+parser:
+  regex_v1: {parser: regex_v1}
+predicates:
+  global_only: {predicates: {laterality: null}, kappa: 0.0}
+  plus_region: {predicates: {region: region_head}}
+candidates:
+  negflip_only: {candidates: {retrieval: null, delete: false}}
+  retrieval_indication_aaai: {candidates: {retrieval: indication_tfidf}}
+  retrieval_both: {candidates: {retrieval: both}}
+  delete_only: {candidates: {negflip: false, retrieval: null}}
+  k5: {candidates: {k: 5}}
+  k20: {candidates: {k: 20}}
+misc:
+  fast_accept_on: {fast_accept: {enabled: true}}
+  no_unverifiable_filter: {filters: {unverifiable_attrs: false}}
+  no_critical_guard: {filters: {critical_guard: false}}
+  no_indication: {generator_input: no_indication}
+components:
+  plus_omission: {omission_recovery: {enabled: true}}
+  plus_conformal: {conformal: {enabled: true}}
+g0_only:
+  frozen_lcls0: {g0: {variant: frozen, lambda_cls: 0.0}}
+  frozen_lcls05: {g0: {variant: frozen, lambda_cls: 0.5}}
+  unfrozen_lcls0: {g0: {variant: unfrozen, lambda_cls: 0.0}}
+  unfrozen_lcls05: {g0: {variant: unfrozen, lambda_cls: 0.5}}
